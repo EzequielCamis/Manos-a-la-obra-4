@@ -1,7 +1,9 @@
 import './DeleteButton.css'
 
-export function DeleteButton() {
+export function DeleteButton({ onClick }) {
   return (
-    <button className="delete-btn">🗑️</button>
+    <button className="delete-btn" onClick={onClick}>
+      🗑️
+    </button>
   )
 }

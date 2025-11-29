@@ -1,8 +1,11 @@
-export function TaskCheckbox({ defaultChecked = false }) {
+
+
+export function TaskCheckbox({ checked, onChange }) {
   return (
     <input
       type="checkbox"
-      defaultChecked={defaultChecked}
+      checked={checked}
+      onChange={onChange}
     />
   )
 }

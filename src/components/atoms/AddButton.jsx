@@ -1,8 +1,8 @@
 import './AddButton.css'
 
-export function AddButton() {
+export function AddButton({ onClick }) {
   return (
-    <button className="add-btn">
+    <button className="add-btn" onClick={onClick}>
       ADD
     </button>
   )

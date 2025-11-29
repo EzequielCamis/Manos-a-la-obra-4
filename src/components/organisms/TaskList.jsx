@@ -1,15 +1,27 @@
 import './TaskList.css'
 import { TaskItem } from '../molecules/TaskItem'
 
-export function TaskList() {
+export function TaskList({ tasks, onToggleTask, onDeleteTask }) {
+  if (tasks.length === 0) {
+    return (
+      <p className="empty-message">
+        No hay tareas en la lista.
+      </p>
+    )
+  }
+
   return (
     <ul className="task-list">
-      <TaskItem label="Task N" />
-      <TaskItem label="Task N-1" />
-      <TaskItem label="Completed Task N-2" completed />
-      <TaskItem label="Task K" />
-      <TaskItem label="Task 2" />
-      <TaskItem label="Completed Task 1" completed />
+      {tasks.map((task) => (
+        <TaskItem
+          key={task.id}
+          id={task.id}
+          label={task.text}
+          completed={task.completed}
+          onToggle={onToggleTask}
+          onDelete={onDeleteTask}
+        />
+      ))}
     </ul>
   )
 }
