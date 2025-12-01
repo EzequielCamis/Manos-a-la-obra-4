@@ -1,12 +1,19 @@
 import { useState } from 'react'
-import './styles/estilos_globales.css'
+import './styles/estilos_globales.scss'
 import { TextInput } from './components/atoms/TextInput'
 import { AddButton } from './components/atoms/AddButton'
 import { TaskList } from './components/organisms/TaskList'
+import { ThemeToggleButton } from './components/atoms/ThemeToggleButton'
 
 function App() {
   const [tasks, setTasks] = useState([])
   const [newTaskText, setNewTaskText] = useState('')
+  const [theme, setTheme] = useState('dark') // tema por defecto: DARK
+
+  // Cambiar entre tema claro y oscuro
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
 
   // Escribir una tarea
   const handleInputChange = (event) => {
@@ -19,9 +26,9 @@ function App() {
     if (!text) return
 
     const newTask = {
-      id: Date.now(),      // identificador simple
+      id: Date.now(), // identificador simple
       text,
-      completed: false
+      completed: false,
     }
 
     // Orden cronológico inverso: la nueva arriba
@@ -33,8 +40,8 @@ function App() {
   const handleToggleTask = (id) => {
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
-      )
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
     )
   }
 
@@ -44,22 +51,31 @@ function App() {
   }
 
   return (
-    <div className="container">
-      <h1 className="title">LISTA DE TAREAS DE EZEQUIEL</h1>
+    <div className={`app app--${theme}`}>
+      <header className="app-header">
+  <div className="header-row">
+    <h1 className="title">LISTA DE TAREAS DE EZEQUIEL</h1>
+    <ThemeToggleButton theme={theme} onClick={toggleTheme} />
+  </div>
+  <div className="divider" />
+</header>
 
-      <div className="task-input">
-        <TextInput
-          value={newTaskText}
-          onChange={handleInputChange}
+
+      <main className="app-main">
+        <div className="task-input task-input--sticky">
+          <TextInput
+            value={newTaskText}
+            onChange={handleInputChange}
+          />
+          <AddButton onClick={handleAddTask} />
+        </div>
+
+        <TaskList
+          tasks={tasks}
+          onToggleTask={handleToggleTask}
+          onDeleteTask={handleDeleteTask}
         />
-        <AddButton onClick={handleAddTask} />
-      </div>
-
-      <TaskList
-        tasks={tasks}
-        onToggleTask={handleToggleTask}
-        onDeleteTask={handleDeleteTask}
-      />
+      </main>
     </div>
   )
 }

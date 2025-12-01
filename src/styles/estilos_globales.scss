@@ -1,0 +1,158 @@
+/* ========================================================= */
+/*  PALETA SEGÚN LA CONSIGNA                                 */
+/* ========================================================= */
+/* Negro:    #222222  (rgba(34,34,34,1))                     */
+/* Negro50:             rgba(34,34,34,0.5)                   */
+/* Negro10:             rgba(34,34,34,0.1)                   */
+/* Blanco:   #FFFFFF  (rgba(255,255,255,1))                  */
+/* Blanco50:            rgba(255,255,255,0.5)                */
+/* Blanco20:            rgba(255,255,255,0.2)                */
+
+/* ========================================================= */
+/*  VARIABLES DE TEMA (CSS CUSTOM PROPERTIES)               */
+/* ========================================================= */
+
+/* Tema DARK por defecto → fondo Negro, elementos más claros (Blanco) */
+:root {
+  --bg: #222222;                   /* Negro */
+  --surface: #222222;              /* mismo Negro (cards, header) */
+  --surface-alt: #222222;          /* lo usamos igual para simplificar */
+  --input-bg: #222222;             /* barra de búsqueda sobre Negro */
+
+  --text: #ffffff;                 /* Blanco */
+  --text-muted: rgba(255, 255, 255, 0.5); /* Blanco50 */
+
+  --border: rgba(255, 255, 255, 0.2);     /* Blanco20 */
+  --divider: rgba(255, 255, 255, 0.2);    /* Blanco20 */
+}
+
+/* Tema LIGHT → fondo Blanco, elementos más oscuros (Negro, Negro50, Negro10) */
+.app--light {
+  --bg: #ffffff;                   /* Blanco */
+  --surface: rgba(34, 34, 34, 0.1);   /* Negro10 (cards/header muy clarito) */
+  --surface-alt: rgba(34, 34, 34, 0.1);
+  --input-bg: rgba(34, 34, 34, 0.1);   /* barra gris muy clara */
+
+  --text: #222222;                 /* Negro */
+  --text-muted: rgba(34, 34, 34, 0.5); /* Negro50 */
+
+  --border: rgba(34, 34, 34, 0.5);     /* Negro50 */
+  --divider: rgba(34, 34, 34, 0.1);    /* Negro10 */
+}
+
+/* Tokens fijos del sistema de diseño */
+$grid: 8px;
+$radius: 4px;
+$border-width: 1px;
+
+/* ========================================================= */
+/*                     RESET Y BASE                         */
+/* ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ========================================================= */
+/*                   LAYOUT GENERAL                          */
+/* ========================================================= */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Header y Main con max-width 512px */
+.app-header,
+.app-main {
+  width: 100%;
+  max-width: 512px;
+  padding-inline: 24px;
+}
+
+/* HEADER */
+.app-header {
+  padding-top: 24px;
+  padding-bottom: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--bg);
+}
+
+/* fila: título + botón de tema */
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* TÍTULO */
+.title {
+  margin: 0 0 $grid 0;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* DIVIDER */
+.divider {
+  height: 2px;
+  width: 100%;
+  background-color: var(--divider);
+  margin-top: $grid;
+}
+
+/* ========================================================= */
+/*          BARRA "ESCRIBE UNA TAREA" + ADD BUTTON           */
+/* ========================================================= */
+
+.task-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: $radius;
+  border: 1px solid var(--border);
+  background-color: var(--input-bg);
+}
+
+/* sticky flotante */
+.task-input--sticky {
+  position: sticky;
+  top: 16px;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+
+/* ========================================================= */
+/*                         MAIN LIST                         */
+/* ========================================================= */
+
+.app-main {
+  padding-bottom: 24px;
+}
+
+/* Mensaje de lista vacía */
+.empty-message {
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 24px;
+}

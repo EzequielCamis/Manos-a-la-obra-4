@@ -1,24 +1,30 @@
 .task-item {
   display: flex;
   align-items: center;
-  border: 1px solid #000;
-  background-color: #ffffff;
-  padding: 4px 6px;
-  margin-bottom: 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: #3a3a3a;
+  padding: 8px;
+  margin-bottom: 8px;
   box-sizing: border-box;
+  gap: 8px;
 }
 
-.task-item input[type="checkbox"] {
-  margin-right: 8px;
+.task-item input[type='checkbox'] {
+  margin-right: 0;
   cursor: pointer;
+  width: 24px;
+  height: 24px;
+  accent-color: #ffffff;
 }
 
 .task-text {
   flex: 1;
-  font-size: 14px;
+  font-size: 24px;
 }
 
 /* estilo visual para tareas completadas */
 .task-item.completed .task-text {
   text-decoration: line-through;
+  opacity: 0.6;
 }

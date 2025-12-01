@@ -1,0 +1,17 @@
+.icon-btn {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}

@@ -1,8 +1,8 @@
-import './DeleteButton.css'
+import './icon-btn.css'
 
 export function DeleteButton({ onClick }) {
   return (
-    <button className="delete-btn" onClick={onClick}>
+    <button className="icon-btn" onClick={onClick}>
       🗑️
     </button>
   )
